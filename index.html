@@ -92,7 +92,37 @@
   </button>
 
   <div id="scheduleList"></div>
-</section> 
+</section>
+<section class="teacher-management">
+
+  <h2>Teacher & Class Management</h2>
+  <h3>የመምህራንና የክፍል አስተዳደር</h3>
+
+  <label>Teacher Name / የመምህር ስም</label>
+  <input type="text" id="teacherName"
+    placeholder="Enter teacher name">
+
+  <label>Grade / ክፍል</label>
+  <input type="text" id="grade"
+    placeholder="Example: Grade 11">
+
+  <label>Subject / ትምህርት</label>
+  <input type="text" id="subjectName"
+    placeholder="Enter subject">
+
+  <label>Lesson Start / መጀመሪያ</label>
+  <input type="time" id="teacherStart">
+
+  <label>Lesson End / መጨረሻ</label>
+  <input type="time" id="teacherEnd">
+
+  <button onclick="addTeacherSchedule()">
+    Add Teacher Schedule
+  </button>
+
+  <div id="teacherRecords"></div>
+
+</section>  
 
 </main>
 
