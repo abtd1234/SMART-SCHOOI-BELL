@@ -120,3 +120,19 @@ footer {
     flex: 1;
   }
 }
+.schedule-item {
+  background: #f1f5f9;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border-left: 4px solid #15803d;
+}
+
+.schedule-item h3 {
+  color: #15803d;
+  margin-bottom: 5px;
+}
+
+.teacher-management {
+  margin-top: 20px;
+}
