@@ -423,15 +423,20 @@ if (conflict) {
   );
   return;
 }
+ const newTeacher = {
+  teacher,
+  grade,
+  subject,
+  start,
+  end
+};
 
-
-  teacherSchedules.push({
-    teacher,
-    grade,
-    subject,
-    start,
-    end
-  });
+if (editingTeacherIndex >= 0) {
+  teacherSchedules[editingTeacherIndex] = newTeacher;
+  editingTeacherIndex = -1;
+} else {
+  teacherSchedules.push(newTeacher);
+} 
 
   localStorage.setItem(
     "school_teachers",
