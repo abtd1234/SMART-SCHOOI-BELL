@@ -532,3 +532,14 @@ function checkTeacherScheduleEvents() {
     }
   });
 }
+function speakTeacherName(name) {
+  const message = new SpeechSynthesisUtterance(
+    "Attention! Teacher " + name +
+    ", your lesson time is finished."
+  );
+
+  message.lang = "en-US";
+  message.rate = 0.9;
+
+  speechSynthesis.speak(message);
+}
