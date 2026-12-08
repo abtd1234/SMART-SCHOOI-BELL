@@ -50,6 +50,9 @@ function playBell() {
 function announce(messageEn, messageAm) {
   const message = currentLanguage === "am"
     ? messageAm : messageEn;
+ alert(
+  englishMessage + "\n\n" + amharicMessage
+); 
 
   if ("speechSynthesis" in window) {
     const speech = new SpeechSynthesisUtterance(message);
