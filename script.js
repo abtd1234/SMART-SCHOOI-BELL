@@ -381,6 +381,7 @@ teacherBellInterval = null;
 let teacherSchedules = JSON.parse(
   localStorage.getItem("school_teachers") || "[]"
 );
+let editingTeacherIndex = -1;
 
 function addTeacherSchedule() {
 
