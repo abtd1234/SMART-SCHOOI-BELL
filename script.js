@@ -181,3 +181,132 @@ function changeLanguage() {
 }
 
 updateTimer();
+let schoolSchedule = [];
+let autoBellInterval = null;
+let lastBellEvent = "";
+
+function generateSchedule() {
+  const start = document.getElementById("schoolStart").value;
+  const count = Number(document.getElementById("lessonCount").value);
+
+  if (!start || !Number.isInteger(count) || count < 1 || count > 12) {
+    alert("Enter valid schedule settings.");
+    return;
+  }
+
+  const [hours, minutes] = start.split(":").map(Number);
+
+  let currentMinutes = hours * 60 + minutes;
+  schoolSchedule = [];
+
+  for (let i = 1; i <= count; i++) {
+    const startTime = formatTime(currentMinutes);
+
+    currentMinutes += lessonDuration * 1;
+
+    const endTime = formatTime(currentMinutes);
+
+    schoolSchedule.push({
+      lesson: i,
+      start: startTime,
+      end: endTime
+    });
+
+    if (i < count) {
+      currentMinutes += breakDuration;
+    }
+  }
+
+  displaySchedule();
+}
+
+function formatTime(totalMinutes) {
+  const h = Math.floor(totalMinutes / 60) % 24;
+  const m = totalMinutes % 60;
+
+  return String(h).padStart(2, "0") + ":" +
+         String(m).padStart(2, "0");
+}
+
+function displaySchedule() {
+  const container = document.getElementById("scheduleList");
+
+  container.innerHTML = "";
+
+  schoolSchedule.forEach(item => {
+    const div = document.createElement("div");
+
+    div.className = "schedule-item";
+
+    div.textContent =
+      "Lesson " + item.lesson +
+      " | Start: " + item.start +
+      " | End: " + item.end;
+
+    container.appendChild(div);
+  });
+}
+
+function startAutomaticBell() {
+  if (!document.getElementById("autoBell").checked) {
+    alert("Automatic Bell is disabled.");
+    return;
+  }
+
+  if (schoolSchedule.length === 0) {
+    generateSchedule();
+  }
+
+  if (schoolSchedule.length === 0) return;
+
+  if (autoBellInterval) return;
+
+  alert("Automatic Bell Started!");
+
+  checkScheduleEvents();
+
+  autoBellInterval = setInterval(checkScheduleEvents, 1000);
+}
+
+function checkScheduleEvents() {
+  const now = new Date();
+
+  const currentTime =
+    String(now.getHours()).padStart(2, "0") + ":" +
+    String(now.getMinutes()).padStart(2, "0");
+
+  const currentDate = now.toDateString();
+
+  schoolSchedule.forEach(item => {
+    let events = [
+      {
+        time: item.start,
+        message: "Lesson " + item.lesson + " has started."
+      },
+      {
+        time: item.end,
+        message: "Lesson " + item.lesson + " has ended."
+      }
+    ];
+
+    events.forEach(event => {
+      const eventId = currentDate + "-" +
+        item.lesson + "-" + event.time;
+
+      if (
+        event.time === currentTime &&
+        lastBellEvent !== eventId
+      ) {
+        lastBellEvent = eventId;
+        playBell();
+        announce(event.message, "የትምህርት ሰዓት ማሳወቂያ።");
+      }
+    });
+  });
+}
+
+function stopAutomaticBell() {
+  clearInterval(autoBellInterval);
+  autoBellInterval = null;
+  alert("Automatic Bell Stopped.");
+}
