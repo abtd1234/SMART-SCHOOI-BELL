@@ -263,7 +263,12 @@ function startAutomaticBell() {
 
   alert("Automatic Bell Started!");
 
-  checkScheduleEvents();
+ checkScheduleEvents();
+checkTeacherScheduleEvents();
+
+teacherBellInterval = setInterval(
+  checkTeacherScheduleEvents, 1000
+); 
 
   autoBellInterval = setInterval(checkScheduleEvents, 1000);
 }
