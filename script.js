@@ -528,6 +528,7 @@ function checkTeacherScheduleEvents() {
         teacher.subject + " የትምህርት ጊዜዎ አብቅቷል።";
    saveBellHistory(englishMessage);   
 
+   speakTeacherName(teacher.teacher);
       announce(englishMessage, amharicMessage);
     }
   });
