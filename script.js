@@ -269,18 +269,20 @@ function startAutomaticBell() {
 
   if (schoolSchedule.length === 0) return;
 
-  if (autoBellInterval) return;
+  if (autoBellInterval || teacherBellInterval) {
+    alert("Automatic Bell is already running.");
+    return;
+  }
 
-  alert("Automatic Bell Started!");
+  announcedTeacherEvents.clear();
 
- checkScheduleEvents();
-checkTeacherScheduleEvents();
-
-teacherBellInterval = setInterval(
-  checkTeacherScheduleEvents, 1000
-); 
+  checkScheduleEvents();
+  checkTeacherScheduleEvents();
 
   autoBellInterval = setInterval(checkScheduleEvents, 1000);
+  teacherBellInterval = setInterval(checkTeacherScheduleEvents, 1000);
+
+  alert("School and Teacher Automatic Bells Started!");
 }
 
 function checkScheduleEvents() {
