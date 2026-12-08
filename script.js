@@ -487,9 +487,6 @@ editBtn.onclick = function() {
 
   displayTeacherSchedules();
 
-  alert("Edit the information and save again.");
-}; 
-
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
     deleteBtn.onclick = function() {
