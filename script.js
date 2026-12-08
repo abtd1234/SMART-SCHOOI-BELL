@@ -49,17 +49,24 @@ function playBell() {
 
 function announce(messageEn, messageAm) {
   const message = currentLanguage === "am"
-    ? messageAm : messageEn;
- alert(
-  englishMessage + "\n\n" + amharicMessage
-); 
+    ? messageAm
+    : messageEn;
+
+  alert(messageEn + "\n\n" + messageAm);
 
   if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+
     const speech = new SpeechSynthesisUtterance(message);
-    speech.lang = currentLanguage === "am" ? "am-ET" : "en-US";
+
+    speech.lang = currentLanguage === "am"
+      ? "am-ET"
+      : "en-US";
+
     speechSynthesis.speak(speech);
   }
 }
+
 
 function startLesson() {
   if (isRunning) return;
