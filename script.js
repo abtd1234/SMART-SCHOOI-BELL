@@ -394,6 +394,10 @@ function addTeacherSchedule() {
     alert("Please complete all fields.");
     return;
   }
+if (start >= end) {
+  alert("End time must be later than start time.");
+  return;
+}  
 // CHECK TEACHER TIME CONFLICT
 const conflict = teacherSchedules.find(item => {
   const sameTeacher =
