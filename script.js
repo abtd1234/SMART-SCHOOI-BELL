@@ -480,12 +480,10 @@ editBtn.onclick = function() {
   document.getElementById("teacherStart").value = item.start;
   document.getElementById("teacherEnd").value = item.end;
 
-  teacherSchedules.splice(index, 1);
+  editingTeacherIndex = index;
 
-  localStorage.setItem(
-    "school_teachers",
-    JSON.stringify(teacherSchedules)
-  );
+  alert("Edit the information and click Save.");
+};
 
   displayTeacherSchedules();
 
