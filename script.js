@@ -345,11 +345,31 @@ function addTeacherSchedule() {
     alert("Please complete all fields.");
     return;
   }
+// CHECK TEACHER TIME CONFLICT
+const conflict = teacherSchedules.find(item => {
+  const sameTeacher =
+    item.teacher.toLowerCase() === teacher.toLowerCase();
 
-  if (end <= start) {
-    alert("End time must be later than start time.");
-    return;
-  }
+  const sameGrade =
+    item.grade.toLowerCase() === grade.toLowerCase();
+
+  const teacherBusy =
+    sameTeacher && start < item.end && end > item.start;
+
+  const classBusy =
+    sameGrade && start < item.end && end > item.start;
+
+  return teacherBusy || classBusy;
+});
+
+if (conflict) {
+  alert(
+    "Schedule Conflict!\n" +
+    "This teacher or class already has a lesson during this time."
+  );
+  return;
+}
+
 
   teacherSchedules.push({
     teacher,
