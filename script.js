@@ -547,3 +547,27 @@ function speakTeacherName(name) {
 function testTeacherVoice() {
   speakTeacherName("Abebe");
 }
+function announceNextTeacher(currentTeacher) {
+
+  const nextTeacher = teacherSchedules
+    .filter(item => item.start > currentTeacher.end)
+    .sort((a, b) => a.start.localeCompare(b.start))[0];
+
+  if (!nextTeacher) {
+    announce(
+      "There is no next teacher scheduled.",
+      "ቀጣይ መምህር አልተመደበም።"
+    );
+    return;
+  }
+
+  const english =
+    "Next teacher is " + nextTeacher.teacher +
+    " for " + nextTeacher.subject;
+
+  const amharic =
+    "ቀጣዩ መምህር " + nextTeacher.teacher +
+    " ነው።";
+
+  announce(english, amharic);
+}
