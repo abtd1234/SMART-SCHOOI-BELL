@@ -526,6 +526,7 @@ function checkTeacherScheduleEvents() {
         "ትኩረት! " + teacher.teacher +
         " የ" + teacher.grade + " " +
         teacher.subject + " የትምህርት ጊዜዎ አብቅቷል።";
+   saveBellHistory(englishMessage);   
 
       announce(englishMessage, amharicMessage);
     }
