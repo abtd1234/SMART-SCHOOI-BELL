@@ -451,6 +451,11 @@ if (editingTeacherIndex >= 0) {
   document.getElementById("teacherStart").value = "";
   document.getElementById("teacherEnd").value = "";
 
+if (editingTeacherIndex === -1) {
+  alert("Teacher schedule saved!");
+} else {
+  alert("Teacher schedule updated!");
+}  
   alert("Teacher schedule saved!");
 }
 
