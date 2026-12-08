@@ -313,6 +313,8 @@ function checkScheduleEvents() {
 function stopAutomaticBell() {
   clearInterval(autoBellInterval);
   autoBellInterval = null;
+clearInterval(teacherBellInterval);
+teacherBellInterval = null;  
   alert("Automatic Bell Stopped.");
 }
 let teacherSchedules = JSON.parse(
