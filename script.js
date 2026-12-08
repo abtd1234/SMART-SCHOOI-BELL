@@ -364,6 +364,7 @@ function checkScheduleEvents() {
       ) {
         lastBellEvent = eventId;
         playBell();
+       saveBellHistory(event.message); 
         announce(event.message, "የትምህርት ሰዓት ማሳወቂያ።");
       }
     });
