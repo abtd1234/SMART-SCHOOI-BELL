@@ -469,6 +469,27 @@ function displayTeacherSchedules() {
     details.textContent =
       item.grade + " | " + item.subject +
       " | " + item.start + " - " + item.end;
+   const editBtn = document.createElement("button");
+editBtn.textContent = "Edit";
+
+editBtn.onclick = function() {
+  document.getElementById("teacherName").value = item.teacher;
+  document.getElementById("grade").value = item.grade;
+  document.getElementById("subjectName").value = item.subject;
+  document.getElementById("teacherStart").value = item.start;
+  document.getElementById("teacherEnd").value = item.end;
+
+  teacherSchedules.splice(index, 1);
+
+  localStorage.setItem(
+    "school_teachers",
+    JSON.stringify(teacherSchedules)
+  );
+
+  displayTeacherSchedules();
+
+  alert("Edit the information and save again.");
+}; 
 
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
@@ -483,9 +504,10 @@ function displayTeacherSchedules() {
       displayTeacherSchedules();
     };
 
-    div.appendChild(title);
-    div.appendChild(details);
-    div.appendChild(deleteBtn);
+ div.appendChild(title);
+div.appendChild(details);
+div.appendChild(editBtn);
+div.appendChild(deleteBtn);   
 
     container.appendChild(div);
   });
