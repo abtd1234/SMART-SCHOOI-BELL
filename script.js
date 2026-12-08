@@ -551,7 +551,10 @@ function testTeacherVoice() {
 function announceNextTeacher(currentTeacher) {
 
   const nextTeacher = teacherSchedules
-    .filter(item => item.start > currentTeacher.end)
+   .filter(item =>
+  item.start >= currentTeacher.end &&
+  item.teacher !== currentTeacher.teacher
+) 
     .sort((a, b) => a.start.localeCompare(b.start))[0];
 
   if (!nextTeacher) {
