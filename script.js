@@ -400,3 +400,46 @@ function displayTeacherSchedules() {
 }
 
 displayTeacherSchedules();
+// TEACHER LESSON END ANNOUNCEMENT
+
+let teacherBellInterval = null;
+let announcedTeacherEvents = new Set();
+
+function checkTeacherScheduleEvents() {
+
+  const now = new Date();
+
+  const currentTime =
+    String(now.getHours()).padStart(2, "0") + ":" +
+    String(now.getMinutes()).padStart(2, "0");
+
+  const today = now.toDateString();
+
+  teacherSchedules.forEach((teacher, index) => {
+
+    const eventKey =
+      today + "-" + index + "-" + teacher.end;
+
+    if (
+      currentTime === teacher.end &&
+      !announcedTeacherEvents.has(eventKey)
+    ) {
+
+      announcedTeacherEvents.add(eventKey);
+
+      playBell();
+
+      const englishMessage =
+        "Attention! " + teacher.teacher +
+        ". Your lesson time for " + teacher.subject +
+        " in " + teacher.grade + " is over.";
+
+      const amharicMessage =
+        "ትኩረት! " + teacher.teacher +
+        " የ" + teacher.grade + " " +
+        teacher.subject + " የትምህርት ጊዜዎ አብቅቷል።";
+
+      announce(englishMessage, amharicMessage);
+    }
+  });
+}
