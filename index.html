@@ -67,12 +67,32 @@
     </button>
   </section>
 
-  <section class="schedule">
-    <h2>School Schedule</h2>
-    <div id="scheduleList">
-      No schedule added yet.
-    </div>
-  </section>
+ <section class="schedule">
+  <h2>School Bell Schedule / የደወል ሰሌዳ</h2>
+
+  <label>School Start Time / የትምህርት መጀመሪያ</label>
+  <input type="time" id="schoolStart" value="08:00">
+
+  <label>Number of Lessons / የክፍለ ጊዜ ብዛት</label>
+  <input type="number" id="lessonCount" value="6" min="1" max="12">
+
+  <label>Automatic Bell / ራስ-ሰር ደወል</label>
+  <input type="checkbox" id="autoBell" checked>
+
+  <button onclick="generateSchedule()">
+    Generate Schedule / ሰሌዳ ፍጠር
+  </button>
+
+  <button onclick="startAutomaticBell()">
+    Start Automatic Bell / አስጀምር
+  </button>
+
+  <button onclick="stopAutomaticBell()">
+    Stop Automatic Bell / አቁም
+  </button>
+
+  <div id="scheduleList"></div>
+</section> 
 
 </main>
 
