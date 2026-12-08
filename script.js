@@ -310,3 +310,93 @@ function stopAutomaticBell() {
   autoBellInterval = null;
   alert("Automatic Bell Stopped.");
 }
+let teacherSchedules = JSON.parse(
+  localStorage.getItem("school_teachers") || "[]"
+);
+
+function addTeacherSchedule() {
+
+  const teacher = document.getElementById("teacherName").value.trim();
+  const grade = document.getElementById("grade").value.trim();
+  const subject = document.getElementById("subjectName").value.trim();
+  const start = document.getElementById("teacherStart").value;
+  const end = document.getElementById("teacherEnd").value;
+
+  if (!teacher || !grade || !subject || !start || !end) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  if (end <= start) {
+    alert("End time must be later than start time.");
+    return;
+  }
+
+  teacherSchedules.push({
+    teacher,
+    grade,
+    subject,
+    start,
+    end
+  });
+
+  localStorage.setItem(
+    "school_teachers",
+    JSON.stringify(teacherSchedules)
+  );
+
+  displayTeacherSchedules();
+
+  document.getElementById("teacherName").value = "";
+  document.getElementById("grade").value = "";
+  document.getElementById("subjectName").value = "";
+  document.getElementById("teacherStart").value = "";
+  document.getElementById("teacherEnd").value = "";
+
+  alert("Teacher schedule saved!");
+}
+
+function displayTeacherSchedules() {
+
+  const container = document.getElementById("teacherRecords");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  teacherSchedules.forEach((item, index) => {
+
+    const div = document.createElement("div");
+
+    div.className = "schedule-item";
+
+    const title = document.createElement("h3");
+    title.textContent = item.teacher;
+
+    const details = document.createElement("p");
+    details.textContent =
+      item.grade + " | " + item.subject +
+      " | " + item.start + " - " + item.end;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.onclick = function() {
+      teacherSchedules.splice(index, 1);
+
+      localStorage.setItem(
+        "school_teachers",
+        JSON.stringify(teacherSchedules)
+      );
+
+      displayTeacherSchedules();
+    };
+
+    div.appendChild(title);
+    div.appendChild(details);
+    div.appendChild(deleteBtn);
+
+    container.appendChild(div);
+  });
+}
+
+displayTeacherSchedules();
