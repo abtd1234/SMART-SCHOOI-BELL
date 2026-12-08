@@ -530,6 +530,7 @@ function checkTeacherScheduleEvents() {
 
    speakTeacherName(teacher.teacher);
       announce(englishMessage, amharicMessage);
+    announceNextTeacher(teacher);  
     }
   });
 }
