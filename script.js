@@ -285,6 +285,54 @@ function startAutomaticBell() {
   alert("School and Teacher Automatic Bells Started!");
 }
 
+// DAILY BELL HISTORY
+let bellHistory = JSON.parse(
+  localStorage.getItem("school_bell_history") || "[]"
+);
+
+function saveBellHistory(message) {
+  const record = {
+    message: message,
+    date: new Date().toLocaleDateString(),
+    time: new Date().toLocaleTimeString()
+  };
+
+  bellHistory.unshift(record);
+
+  localStorage.setItem(
+    "school_bell_history",
+    JSON.stringify(bellHistory)
+  );
+
+  displayBellHistory();
+}
+
+function displayBellHistory() {
+  const container = document.getElementById("bellHistory");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  bellHistory.forEach(record => {
+    const item = document.createElement("p");
+    item.textContent =
+      record.date + " | " + record.time + " | " + record.message;
+
+    container.appendChild(item);
+  });
+}
+
+function clearBellHistory() {
+  if (!confirm("Are you sure you want to clear bell history?")) return;
+
+  bellHistory = [];
+
+  localStorage.removeItem("school_bell_history");
+
+  displayBellHistory();
+}
+
+displayBellHistory();
 function checkScheduleEvents() {
   const now = new Date();
 
