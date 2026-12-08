@@ -546,7 +546,14 @@ function speakTeacherName(name) {
   speechSynthesis.speak(message);
 }
 function testTeacherVoice() {
-  speakTeacherName("Abebe");
+  const name = prompt("Enter teacher name:");
+
+  if (!name || !name.trim()) {
+    alert("Please enter teacher name.");
+    return;
+  }
+
+  speakTeacherName(name.trim());
 }
 function announceNextTeacher(currentTeacher) {
 
