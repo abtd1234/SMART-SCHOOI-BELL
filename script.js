@@ -456,8 +456,6 @@ if (editingTeacherIndex === -1) {
 } else {
   alert("Teacher schedule updated!");
 }  
-  alert("Teacher schedule saved!");
-}
 
 function displayTeacherSchedules() {
 
