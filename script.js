@@ -544,3 +544,6 @@ function speakTeacherName(name) {
 
   speechSynthesis.speak(message);
 }
+function testTeacherVoice() {
+  speakTeacherName("Abebe");
+}
