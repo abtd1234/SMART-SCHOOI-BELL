@@ -401,7 +401,13 @@ if (start >= end) {
   return;
 }  
 // CHECK TEACHER TIME CONFLICT
-const conflict = teacherSchedules.find(item => {
+const conflict = teacherSchedules.find((item, index) => {
+
+  // Skip the current record when editing
+  if (editingTeacherIndex === index) {
+    return false;
+  }
+
   const sameTeacher =
     item.teacher.toLowerCase() === teacher.toLowerCase();
 
