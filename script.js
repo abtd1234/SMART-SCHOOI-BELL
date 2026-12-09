@@ -431,14 +431,15 @@ if (conflict) {
   end
 };
 
-if (editingTeacherIndex >= 0) {
+const wasEditing = editingTeacherIndex >= 0;
+
+if (wasEditing) {
   teacherSchedules[editingTeacherIndex] = newTeacher;
   editingTeacherIndex = -1;
 } else {
   teacherSchedules.push(newTeacher);
-} 
-
-  localStorage.setItem(
+}
+    ttlocalStorageetItem(
     "school_teachers",
     JSON.stringify(teacherSchedules)
   );
