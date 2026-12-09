@@ -223,9 +223,9 @@ function generateSchedule() {
       end: endTime
     });
 
-    if (i < count) {
-      currentMinutes += breakDuration;
-    }
+    if (i === 3) {
+  currentMinutes += 15;
+}
   }
 
   displaySchedule();
