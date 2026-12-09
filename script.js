@@ -457,7 +457,8 @@ if (wasEditing) {
 } else {
   alert("Teacher schedule saved!");
 }
-
+}
+  
 function displayTeacherSchedules() {
 
   const container = document.getElementById("teacherRecords");
