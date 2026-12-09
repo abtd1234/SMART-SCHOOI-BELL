@@ -439,7 +439,7 @@ if (wasEditing) {
 } else {
   teacherSchedules.push(newTeacher);
 }
-    ttlocalStorageetItem(
+localStorage.setItem(
     "school_teachers",
     JSON.stringify(teacherSchedules)
   );
