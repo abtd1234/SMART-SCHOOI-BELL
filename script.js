@@ -1,3 +1,4 @@
+alert("JavaScript loaded successfully!");
 let timerInterval = null;
 let remainingSeconds = 40 * 60;
 let currentMode = "lesson";
